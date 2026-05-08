@@ -1,7 +1,9 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { WordInfo, CEFRLevel, ExerciseSet } from "../types.ts";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const ai = new GoogleGenAI({
+  apiKey: import.meta.env.VITE_GEMINI_API_KEY
+});
 
 export const geminiService = {
   async lookupWord(word: string, level: CEFRLevel): Promise<WordInfo> {
